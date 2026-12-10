@@ -1,3 +1,5 @@
+export const POS_TIMEZONE = 'Africa/Lagos';
+
 export function formatMoney(amount, currency = '₦') {
   const num = Number(amount) || 0;
   const formatted = num.toLocaleString('en-NG', {
@@ -12,11 +14,13 @@ export function formatDateTime(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
   return d.toLocaleString('en-NG', {
+    timeZone: POS_TIMEZONE,
     year: 'numeric',
     month: 'short',
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
+    hour12: true,
   });
 }
 
@@ -25,6 +29,7 @@ export function formatDate(value) {
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return '—';
   return d.toLocaleDateString('en-NG', {
+    timeZone: POS_TIMEZONE,
     year: 'numeric',
     month: 'short',
     day: '2-digit',
@@ -33,10 +38,8 @@ export function formatDate(value) {
 
 export function toInputDate(d = new Date()) {
   const dt = new Date(d);
-  const y = dt.getFullYear();
-  const m = String(dt.getMonth() + 1).padStart(2, '0');
-  const day = String(dt.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  if (Number.isNaN(dt.getTime())) return '';
+  return dt.toLocaleDateString('en-CA', { timeZone: POS_TIMEZONE });
 }
 
 export const ORDER_TYPE_LABELS = {

@@ -14,7 +14,13 @@ import {
   requestCustomerDisplaySync,
   subscribeCustomerDisplay,
 } from '../utils/customerDisplay.js';
-import { formatMoney, ORDER_TYPE_LABELS, PAYMENT_METHOD_LABELS, PAYMENT_STATUS_META } from '../utils/format.js';
+import {
+  formatMoney,
+  ORDER_TYPE_LABELS,
+  PAYMENT_METHOD_LABELS,
+  PAYMENT_STATUS_META,
+  POS_TIMEZONE,
+} from '../utils/format.js';
 import { ReceiptPaper } from '../components/ReceiptView.jsx';
 
 export default function CustomerDisplay() {
@@ -77,7 +83,12 @@ export default function CustomerDisplay() {
   useEffect(() => {
     document.title = `Customer Display | ${businessName}`;
   }, [businessName]);
-  const timeStr = now.toLocaleTimeString('en-NG', { hour: '2-digit', minute: '2-digit' });
+  const timeStr = now.toLocaleTimeString('en-NG', {
+    timeZone: POS_TIMEZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+  });
 
   const items = state?.items || [];
   const totals = state?.totals || {};
