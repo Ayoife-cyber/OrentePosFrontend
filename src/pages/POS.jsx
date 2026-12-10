@@ -668,7 +668,7 @@ export default function POS() {
                       max="999"
                       value={item.quantity}
                       onChange={(e) => updateQty(item.product._id, e.target.value)}
-                      className="h-7 w-11 bg-transparent text-center text-xs font-bold focus:outline-none"
+                      className="no-spinner h-7 w-11 bg-transparent text-center text-xs font-bold focus:outline-none"
                     />
                     <button
                       type="button"

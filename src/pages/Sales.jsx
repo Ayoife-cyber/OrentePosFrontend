@@ -347,21 +347,21 @@ export default function Sales() {
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
                 {sales.map((sale) => (
                   <tr key={sale._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="px-4 py-3 font-mono text-xs font-semibold">{sale.receiptNumber}</td>
-                    <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatDateTime(sale.createdAt)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 font-mono text-xs font-semibold">{sale.receiptNumber}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatDateTime(sale.createdAt)}</td>
                     <td className="px-4 py-3">{sale.customerName || 'Walk-in'}</td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <span className="font-medium">{ORDER_TYPE_LABELS[sale.orderType]}</span>
                       {sale.tableNumber && <span className="ml-1 text-xs text-slate-500">T-{sale.tableNumber}</span>}
                     </td>
-                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{sale.cashierName}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
+                    <td className="whitespace-nowrap px-4 py-3 text-slate-600 dark:text-slate-300">{sale.cashierName}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
                       {summarizePaymentMethods(sale.payments)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <StatusBadge status={sale.paymentStatus} />
                     </td>
-                    <td className="px-4 py-3 text-right">
+                    <td className="whitespace-nowrap px-4 py-3 text-right">
                       <div className="font-semibold">{formatMoney(sale.total, currency)}</div>
                       {sale.balance > 0 && (
                         <div className="text-[11px] font-medium text-amber-deep dark:text-amber">

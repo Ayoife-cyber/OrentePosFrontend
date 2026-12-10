@@ -3,7 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --color-ink: #0e1a2b;
   --color-navy: #15253d;
   --color-night: #0b1220;
@@ -11,34 +12,79 @@
   --color-amber-deep: #c97f06;
 }
 
-html, body, #root { height: 100%; }
-body { font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+:root {
+  color-scheme: light;
+}
 
-:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* Hide cramped native spin arrows on compact POS quantity inputs */
+.no-spinner::-webkit-inner-spin-button,
+.no-spinner::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.no-spinner {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* --- Thermal Receipt Printing (58mm & 80mm) --- */
 .receipt-paper {
   background: #ffffff;
   color: #000000;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  line-height: 1.35;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.38;
   word-break: break-word;
 }
 
 .receipt-58mm {
   width: 58mm;
   padding: 3mm 2.5mm;
-  font-size: 10.5px;
+  font-size: 10px;
 }
 
 .receipt-80mm {
   width: 80mm;
   padding: 4mm 4mm;
-  font-size: 12px;
+  font-size: 11.5px;
 }
 
 @media print {

@@ -258,7 +258,7 @@ export default function Dashboard() {
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {card.label}
                   </p>
-                  <p className="mt-2 truncate text-2xl font-bold tracking-tight">
+                  <p className="mt-2 truncate text-xl font-bold tracking-tight sm:text-2xl">
                     {loading && !data ? '—' : card.value}
                   </p>
                   <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">{card.sub}</p>
@@ -356,22 +356,22 @@ export default function Dashboard() {
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
                 {data.recentTransactions.map((sale) => (
                   <tr key={sale._id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="px-5 py-3 font-mono text-xs font-semibold">{sale.receiptNumber}</td>
-                    <td className="px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatDateTime(sale.createdAt)}</td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-5 py-3 font-mono text-xs font-semibold">{sale.receiptNumber}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-500 dark:text-slate-400">{formatDateTime(sale.createdAt)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">
                       <span className="font-medium">{ORDER_TYPE_LABELS[sale.orderType]}</span>
                       {sale.tableNumber && (
                         <span className="ml-1.5 text-xs text-slate-500">T-{sale.tableNumber}</span>
                       )}
                     </td>
                     <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{sale.customerName || 'Walk-in'}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
+                    <td className="whitespace-nowrap px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
                       {summarizePaymentMethods(sale.payments)}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="whitespace-nowrap px-4 py-3">
                       <StatusBadge status={sale.paymentStatus} />
                     </td>
-                    <td className="px-4 py-3 text-right font-semibold">{formatMoney(sale.total, currency)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-semibold">{formatMoney(sale.total, currency)}</td>
                     <td className="px-5 py-3 text-right">
                       <button
                         type="button"

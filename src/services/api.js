@@ -1,6 +1,10 @@
 import axios from 'axios';
 
-const baseURL = (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
+// In production (Vercel), route API calls through the same-origin /api rewrite in vercel.json
+// so mobile browsers (iOS Safari ITP & strict Android browsers) treat auth cookies as first-party.
+const baseURL = import.meta.env.PROD
+  ? '/api'
+  : (import.meta.env.VITE_API_URL || 'http://localhost:5000/api').replace(/\/$/, '');
 
 const api = axios.create({
   baseURL,

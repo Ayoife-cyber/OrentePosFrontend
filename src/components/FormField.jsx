@@ -14,13 +14,13 @@ export default function FormField({
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={id} className="block text-sm font-medium text-slate-700 dark:text-slate-300">
+        <label htmlFor={id} className="block text-sm font-medium text-slate-700">
           {label}
           {props.required && <span className="ml-0.5 text-red-500">*</span>}
         </label>
       )}
       {as === 'textarea' ? (
-        <textarea id={id} className={`${baseInput} min-h-[84px] resize-y ${className}`} {...props} />
+        <textarea id={id} className={`${baseInput} min-h-21 resize-y ${className}`} {...props} />
       ) : as === 'select' ? (
         <select id={id} className={`${baseInput} ${className}`} {...props}>
           {children}
@@ -28,8 +28,8 @@ export default function FormField({
       ) : (
         <input id={id} className={`${baseInput} h-11 ${className}`} {...props} />
       )}
-      {hint && !error && <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>}
-      {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+      {hint && !error && <p className="text-xs dark:text-slate-400">{hint}</p>}
+      {error && <p className="text-xs dark:text-red-400">{error}</p>}
     </div>
   );
 }

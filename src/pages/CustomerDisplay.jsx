@@ -86,17 +86,17 @@ export default function CustomerDisplay() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-ink select-none dark:bg-night dark:text-slate-100">
       {/* Top Hospitality Bar */}
-      <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-ink px-6 text-white dark:border-slate-800 dark:bg-slate-950">
-        <div className="flex items-center gap-3.5">
-          <div className="flex h-12 items-center justify-center overflow-hidden rounded-xl bg-white px-2.5 py-1 shadow-xs">
+      <header className="flex h-20 items-center justify-between gap-3 border-b border-slate-200 bg-ink px-4 text-white sm:px-6 dark:border-slate-800 dark:bg-slate-950">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white px-2.5 py-1 shadow-xs sm:h-12">
             <img
               src={business.logo || '/brand-logo.jpg'}
               alt={businessName}
-              className="h-10 w-auto max-w-[140px] object-contain"
+              className="h-9 w-auto max-w-[120px] object-contain sm:h-10 sm:max-w-[140px]"
             />
           </div>
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight">{businessName}</h1>
+          <div className="min-w-0">
+            <h1 className="truncate text-base font-extrabold tracking-tight sm:text-xl">{businessName}</h1>
             <p className="text-xs font-medium text-slate-400">Customer Order Display</p>
           </div>
         </div>
@@ -278,7 +278,7 @@ export default function CustomerDisplay() {
 
             <div className="mt-8 border-t border-white/15 pt-6">
               <p className="text-xs font-bold uppercase tracking-widest text-slate-400">Total Amount Due</p>
-              <p className="mt-2 text-5xl font-extrabold tracking-tight text-amber">
+              <p className="mt-2 break-words text-3xl font-extrabold tracking-tight text-amber sm:text-4xl xl:text-5xl">
                 {formatMoney(totals.total || 0, currency)}
               </p>
               <p className="mt-4 text-xs text-slate-400">
@@ -290,15 +290,15 @@ export default function CustomerDisplay() {
       ) : (
         /* IDLE / WELCOME SCREEN */
         <main className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-          <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white px-8 py-5 shadow-md dark:border-slate-700">
+          <div className="flex items-center justify-center overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-4 shadow-md sm:px-8 sm:py-5 dark:border-slate-700">
             <img
               src={business.logo || '/brand-logo.jpg'}
               alt={businessName}
-              className="h-28 w-auto max-w-[340px] object-contain"
+              className="h-20 w-auto max-w-[260px] object-contain sm:h-28 sm:max-w-[340px]"
             />
           </div>
-          <h2 className="mt-7 text-4xl font-extrabold tracking-tight">Welcome to {businessName}</h2>
-          <p className="mt-3 max-w-lg text-lg text-slate-500 dark:text-slate-400">
+          <h2 className="mt-6 text-2xl font-extrabold tracking-tight sm:mt-7 sm:text-4xl">Welcome to {businessName}</h2>
+          <p className="mt-3 max-w-lg text-base text-slate-500 sm:text-lg dark:text-slate-400">
             Your order items and bill total will appear here live as the cashier enters your order.
           </p>
           {business.receiptHeader && (

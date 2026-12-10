@@ -18,19 +18,19 @@ export function SalesBarChart({ series = [], currency = '₦', isSingleDay = fal
           const pct = Math.max(item.netRevenue > 0 ? 4 : 0, Math.round(((item.netRevenue || 0) / maxVal) * 100));
           const shortLabel = isSingleDay ? item.label.slice(0, 2) : item.label.slice(5);
           return (
-            <div key={item.label} className="group flex min-w-[24px] flex-1 flex-col items-center gap-1.5">
+            <div key={item.label} className="group flex min-w-6 flex-1 flex-col items-center gap-1.5">
               <div className="relative flex h-40 w-full items-end justify-center">
                 <div
                   title={`${item.label}: ${formatMoney(item.netRevenue, currency)} (${item.transactions} order${item.transactions === 1 ? '' : 's'})`}
                   style={{ height: `${pct}%` }}
-                  className={`w-full max-w-[34px] rounded-t-md transition-all ${
+                  className={`w-full max-w-8.5 rounded-t-md transition-all ${
                     item.netRevenue > 0
                       ? 'bg-amber group-hover:bg-amber-deep'
-                      : 'bg-slate-200 dark:bg-slate-800 h-[3px]'
+                      : 'dark:bg-slate-800 h-0.75'
                   }`}
                 />
               </div>
-              <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400">{shortLabel}</span>
+              <span className="text-[10px] font-medium text-slate-500">{shortLabel}</span>
             </div>
           );
         })}
@@ -68,7 +68,7 @@ export function PaymentBreakdownChart({ breakdown, currency = '₦' }) {
                 <span className="ml-2 text-xs text-slate-400">{pct}%</span>
               </div>
             </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
               <div className={`h-full rounded-full transition-all ${row.color}`} style={{ width: `${pct}%` }} />
             </div>
           </div>

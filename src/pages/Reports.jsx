@@ -266,18 +266,18 @@ export default function Reports() {
               <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800">
                 {report.cashierBreakdown.map((c) => (
                   <tr key={c.cashierId || c.cashierName} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="px-5 py-3 font-semibold">{c.cashierName}</td>
-                    <td className="px-4 py-3 text-right">{c.transactions}</td>
-                    <td className="px-4 py-3 text-right">{formatMoney(c.cash, currency)}</td>
-                    <td className="px-4 py-3 text-right">{formatMoney(c.bankTransfer, currency)}</td>
-                    <td className="px-4 py-3 text-right">{formatMoney(c.card, currency)}</td>
-                    <td className="px-4 py-3 text-right text-red-600 dark:text-red-400">
+                    <td className="whitespace-nowrap px-5 py-3 font-semibold">{c.cashierName}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right">{c.transactions}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right">{formatMoney(c.cash, currency)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right">{formatMoney(c.bankTransfer, currency)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right">{formatMoney(c.card, currency)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right text-red-600 dark:text-red-400">
                       {formatMoney(c.refunds, currency)}
                     </td>
-                    <td className="px-4 py-3 text-right font-bold text-amber-deep dark:text-amber">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-bold text-amber-deep dark:text-amber">
                       {formatMoney(c.netRevenue, currency)}
                     </td>
-                    <td className="px-5 py-3 text-right">
+                    <td className="whitespace-nowrap px-5 py-3 text-right">
                       {c.cashierId ? (
                         <Link
                           to={`/sales?cashier=${c.cashierId}`}

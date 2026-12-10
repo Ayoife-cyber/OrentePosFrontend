@@ -421,10 +421,10 @@ export default function Menu() {
                       </span>
                     </div>
                     {prod.description && (
-                      <p className="mt-1 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{prod.description}</p>
+                      <p className="mt-1 mb-3 line-clamp-2 text-xs text-slate-500 dark:text-slate-400">{prod.description}</p>
                     )}
 
-                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3 mt-4 dark:border-slate-800">
+                    <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
                       <button
                         type="button"
                         onClick={() => toggleProductAvailability(prod)}
