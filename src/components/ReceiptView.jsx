@@ -267,16 +267,16 @@ export default function ReceiptModal({ open, onClose, sale, business }) {
       <style>{`@media print { @page { size: ${paperWidth} auto; margin: 0; } }`}</style>
       <div className="no-print fixed inset-0 bg-black/60 backdrop-blur-[1px]" onClick={onClose} />
 
-      <div className="print-only-container relative z-10 flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border bg-white text-ink shadow-2xl dark:border-slate-800">
+      <div className="print-only-container relative z-10 flex max-h-[92vh] w-full max-w-lg flex-col rounded-2xl border border-slate-200 bg-white text-ink shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
         {/* Toolbar */}
-        <div className="no-print flex items-center justify-between gap-3 border-b px-5 py-4 dark:border-slate-800">
+        <div className="no-print flex items-center justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
           <div>
             <h3 className="text-base font-bold">Receipt Preview</h3>
-            <p className="text-xs dark:text-slate-400">{sale.receiptNumber}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{sale.receiptNumber}</p>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5">
+            <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800">
               {['58mm', '80mm'].map((size) => (
                 <button
                   key={size}
@@ -284,8 +284,8 @@ export default function ReceiptModal({ open, onClose, sale, business }) {
                   onClick={() => setPaperWidth(size)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
                     paperWidth === size
-                      ? 'shadow-sm dark:bg-slate-900 dark:text-white'
-                      : 'hover:text-slate-800 dark:text-slate-400'
+                      ? 'bg-white text-ink shadow-sm dark:bg-slate-900 dark:text-white'
+                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
                   {size}
@@ -296,7 +296,7 @@ export default function ReceiptModal({ open, onClose, sale, business }) {
               type="button"
               onClick={onClose}
               aria-label="Close receipt preview"
-              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800"
+              className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
             >
               <X size={18} />
             </button>
@@ -304,13 +304,13 @@ export default function ReceiptModal({ open, onClose, sale, business }) {
         </div>
 
         {/* Printable area */}
-        <div className="print-only-container min-h-0 flex-1 overflow-y-auto bg-slate-100 p-5">
+        <div className="print-only-container min-h-0 flex-1 overflow-y-auto bg-slate-100 p-5 dark:bg-slate-950">
           <ReceiptPaper sale={sale} business={business} paperWidth={paperWidth} innerRef={receiptRef} />
         </div>
 
         {/* Action buttons */}
-        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3.5 dark:border-slate-800">
-          <p className="text-xs dark:text-slate-400">
+        <div className="no-print flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 px-5 py-3.5 dark:border-slate-800">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
             Paper: <span className="font-semibold">{paperWidth}</span> thermal layout
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -319,7 +319,7 @@ export default function ReceiptModal({ open, onClose, sale, business }) {
                 type="button"
                 onClick={handleQzPrint}
                 disabled={qzPrinting}
-                className="inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-sm font-medium hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 {qzPrinting ? <Spinner size={15} /> : <Usb size={16} />}
                 Direct Print (QZ)
