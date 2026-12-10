@@ -1,0 +1,16 @@
+{
+  "name": "Orente Treat and More POS",
+  "short_name": "OT POS",
+  "description": "Point of Sale management system for Orente Treat and More.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0e1a2b",
+  "icons": [
+    {
+      "src": "/brand-logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg"
+    }
+  ]
+}
