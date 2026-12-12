@@ -22,7 +22,7 @@ export function setUnauthorizedHandler(fn) {
   onUnauthorized = fn;
 }
 
-const AUTH_SKIP_PATHS = ['/auth/me', '/auth/login', '/auth/setup', '/auth/setup-status', '/auth/logout'];
+const AUTH_SKIP_PATHS = ['/auth/me', '/auth/login', '/auth/setup', '/auth/setup-status', '/auth/logout', '/public/'];
 
 api.interceptors.response.use(
   (response) => response,

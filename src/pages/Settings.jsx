@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Image as ImageIcon, Printer, Save, Upload } from 'lucide-react';
+import { Copy, ExternalLink, Image as ImageIcon, MessageCircle, Printer, Save, Upload } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { getSettings, updateSettings } from '../services/settingsService.js';
@@ -10,6 +10,7 @@ import FormField from '../components/FormField.jsx';
 import Spinner from '../components/Spinner.jsx';
 import Alert from '../components/Alert.jsx';
 import { ReceiptPaper } from '../components/ReceiptView.jsx';
+import MenuQrGenerator from '../components/MenuQrGenerator.jsx';
 
 const SAMPLE_SALE = {
   receiptNumber: 'POS-2026-000042',
@@ -198,6 +199,109 @@ export default function Settings() {
               value={form.address}
               onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
             />
+          </section>
+
+          {/* Public Digital Menu & WhatsApp Ordering */}
+          <section className="space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <MessageCircle size={18} className="text-emerald-600 dark:text-emerald-400" />
+                <h2 className="text-base font-bold">Public Menu &amp; WhatsApp Ordering</h2>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = `${window.location.origin}/order`;
+                    try {
+                      await navigator.clipboard.writeText(url);
+                      toast.success('Public menu link copied!');
+                    } catch {
+                      toast.info(url);
+                    }
+                  }}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                >
+                  <Copy size={13} />
+                  Copy Link
+                </button>
+                <a
+                  href="/order"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 text-xs font-semibold text-white hover:bg-emerald-700"
+                >
+                  <ExternalLink size={13} />
+                  Open Menu
+                </a>
+              </div>
+            </div>
+
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Share your public digital menu link on WhatsApp, Instagram, or table QR codes so customers can browse
+              available items and send orders straight to your WhatsApp.
+            </p>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <FormField
+                label="WhatsApp order number"
+                id="set-whatsapp"
+                placeholder="e.g. 08012345678 or 2348012345678"
+                hint="Defaults to Business phone number if left blank."
+                value={form.whatsappNumber || ''}
+                onChange={(e) => setForm((f) => ({ ...f, whatsappNumber: e.target.value }))}
+              />
+              <FormField
+                label="Public menu tagline"
+                id="set-tagline"
+                placeholder="e.g. ...Taste the sweetness, Share the delight"
+                value={form.publicMenuTagline || ''}
+                onChange={(e) => setForm((f) => ({ ...f, publicMenuTagline: e.target.value }))}
+              />
+            </div>
+
+            <label className="flex items-center gap-2.5 text-sm font-medium">
+              <input
+                type="checkbox"
+                checked={form.publicMenuEnabled !== false}
+                onChange={(e) => setForm((f) => ({ ...f, publicMenuEnabled: e.target.checked }))}
+                className="h-4 w-4 accent-amber"
+              />
+              Enable public customer menu &amp; WhatsApp ordering (/order)
+            </label>
+
+            <div className="border-t border-slate-200 pt-4 dark:border-slate-800">
+              <h3 className="text-sm font-bold">Social Media Handles</h3>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+                Enter your @handle or full profile link. Only filled platforms will appear on the public menu page.
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                  { key: 'instagram', label: 'Instagram', placeholder: '@orentetreatandmore or https://instagram.com/...' },
+                  { key: 'tiktok', label: 'TikTok', placeholder: '@orentetreatandmore or https://tiktok.com/@...' },
+                  { key: 'facebook', label: 'Facebook', placeholder: 'Page username or https://facebook.com/...' },
+                  { key: 'x', label: 'X (Twitter)', placeholder: '@orentetreat or https://x.com/...' },
+                  { key: 'snapchat', label: 'Snapchat', placeholder: 'Snapchat username or URL' },
+                  { key: 'website', label: 'Website / Other Link', placeholder: 'https://yourwebsite.com' },
+                ].map(({ key, label, placeholder }) => (
+                  <FormField
+                    key={key}
+                    label={label}
+                    id={`set-social-${key}`}
+                    placeholder={placeholder}
+                    value={form.socialLinks?.[key] || ''}
+                    onChange={(e) =>
+                      setForm((f) => ({
+                        ...f,
+                        socialLinks: { ...(f.socialLinks || {}), [key]: e.target.value },
+                      }))
+                    }
+                  />
+                ))}
+              </div>
+            </div>
+
+            <MenuQrGenerator business={form} />
           </section>
 
           {/* Financial Settings */}

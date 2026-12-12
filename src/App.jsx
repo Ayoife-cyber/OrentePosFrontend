@@ -11,6 +11,7 @@ import Reports from './pages/Reports.jsx';
 import Staff from './pages/Staff.jsx';
 import Settings from './pages/Settings.jsx';
 import CustomerDisplay from './pages/CustomerDisplay.jsx';
+import PublicMenu from './pages/PublicMenu.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 export default function App() {
@@ -18,6 +19,8 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/setup" element={<Setup />} />
+      <Route path="/order" element={<PublicMenu />} />
+      <Route path="/public-menu" element={<PublicMenu />} />
 
       <Route element={<ProtectedRoute />}>
         <Route path="/customer-display" element={<CustomerDisplay />} />
