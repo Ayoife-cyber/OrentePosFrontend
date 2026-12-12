@@ -323,20 +323,20 @@ export default function PublicMenu() {
     <div className="flex min-h-screen flex-col bg-slate-50 text-ink dark:bg-night dark:text-slate-100">
       {/* Top Public Brand Header */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <div className="flex h-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white px-2 py-1 shadow-xs dark:border-slate-700">
-              <img src={logoSrc} alt={businessName} className="h-8 w-auto max-w-[100px] object-contain" />
+              <img src={logoSrc} alt={businessName} className="h-8 w-auto max-w-[84px] object-contain sm:max-w-[100px]" />
             </div>
             <div className="min-w-0">
               <h1 className="truncate text-sm font-extrabold tracking-tight sm:text-base">{businessName}</h1>
-              <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                Digital Menu & WhatsApp Order
+              <p className="hidden truncate text-[11px] font-medium text-slate-500 sm:block dark:text-slate-400">
+                Digital Menu &amp; WhatsApp Order
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               onClick={toggleTheme}
@@ -349,7 +349,7 @@ export default function PublicMenu() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex h-9 items-center gap-2 rounded-xl bg-amber px-3.5 text-xs font-bold text-ink shadow-xs transition-colors hover:bg-amber-deep hover:text-white sm:text-sm"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-amber px-2.5 text-xs font-bold text-ink shadow-xs transition-colors hover:bg-amber-deep hover:text-white sm:gap-2 sm:px-3.5 sm:text-sm"
             >
               <ShoppingBag size={16} />
               <span>Order</span>
@@ -365,26 +365,33 @@ export default function PublicMenu() {
 
       {/* Hero Banner */}
       <section className="border-b border-slate-200/80 bg-ink text-white dark:border-slate-800 dark:bg-slate-950">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-4 py-8 text-center sm:flex-row sm:justify-between sm:px-6 sm:text-left">
-          <div className="flex flex-col items-center gap-4 sm:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 py-7 text-center sm:px-6 lg:flex-row lg:justify-between lg:py-8 lg:text-left">
+          <div className="flex flex-col items-center gap-4 sm:flex-row sm:text-left">
             <div className="flex h-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white px-4 py-2 shadow-md">
               <img src={logoSrc} alt={businessName} className="h-16 w-auto max-w-[200px] object-contain" />
             </div>
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{businessName}</h2>
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                <h2 className="text-xl font-extrabold tracking-tight sm:text-3xl">{businessName}</h2>
+                {initialTable && (
+                  <span className="rounded-full bg-amber px-3 py-0.5 text-xs font-extrabold uppercase text-ink">
+                    Table {initialTable}
+                  </span>
+                )}
+              </div>
               {business?.publicMenuTagline && (
                 <p className="mt-1 text-sm italic text-amber">{business.publicMenuTagline}</p>
               )}
               <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-300 sm:justify-start">
                 {business?.address && (
                   <span className="inline-flex items-center gap-1">
-                    <MapPin size={13} className="text-amber" />
+                    <MapPin size={13} className="shrink-0 text-amber" />
                     {business.address}
                   </span>
                 )}
                 {(business?.whatsappNumber || business?.phone) && (
                   <span className="inline-flex items-center gap-1">
-                    <Phone size={13} className="text-amber" />
+                    <Phone size={13} className="shrink-0 text-amber" />
                     {business.whatsappNumber || business.phone}
                   </span>
                 )}
@@ -409,15 +416,15 @@ export default function PublicMenu() {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300">
-            <MessageCircle size={15} />
-            Select items below & send straight to WhatsApp
+          <div className="inline-flex shrink-0 items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300">
+            <MessageCircle size={15} className="shrink-0" />
+            <span>Select items below &amp; order on WhatsApp</span>
           </div>
         </div>
       </section>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 pb-28 sm:px-6">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
         {loadError ? (
           <Alert>{loadError}</Alert>
         ) : business && !business.publicMenuEnabled ? (
@@ -486,7 +493,7 @@ export default function PublicMenu() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                 {filteredProducts.map((prod) => {
                   const inCart = cartMap.get(prod._id);
                   return (
@@ -580,13 +587,13 @@ export default function PublicMenu() {
 
       {/* Sticky Bottom Cart Bar (when items selected) */}
       {cartCount > 0 && !cartOpen && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 shadow-2xl backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-2xl backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-slate-900/95">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 {cartCount} item{cartCount === 1 ? '' : 's'} selected
               </p>
-              <p className="truncate text-base font-extrabold text-amber-deep dark:text-amber">
+              <p className="truncate text-sm font-extrabold text-amber-deep sm:text-base dark:text-amber">
                 {formatMoney(subtotal, currency)}
                 {hasVariableUnpriced ? ' + custom' : ''}
               </p>
@@ -595,9 +602,9 @@ export default function PublicMenu() {
             <button
               type="button"
               onClick={() => setCartOpen(true)}
-              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700"
+              className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-emerald-600 px-3.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 sm:px-5 sm:text-sm"
             >
-              <MessageCircle size={18} />
+              <MessageCircle size={17} />
               <span>Order via WhatsApp</span>
             </button>
           </div>
@@ -608,7 +615,7 @@ export default function PublicMenu() {
       {cartOpen && (
         <div className="fixed inset-0 z-50 flex justify-end">
           <div className="fixed inset-0 bg-black/60 backdrop-blur-[1px]" onClick={() => setCartOpen(false)} />
-          <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-white text-ink shadow-2xl dark:bg-slate-900 dark:text-slate-100">
+          <aside className="relative z-10 flex h-[100dvh] w-full max-w-md flex-col bg-white text-ink shadow-2xl dark:bg-slate-900 dark:text-slate-100">
             <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800">
               <div>
                 <h2 className="text-lg font-bold">Your WhatsApp Order</h2>
@@ -853,8 +860,12 @@ export default function PublicMenu() {
       )}
 
       {/* Public Footer */}
-      <footer className="mt-auto border-t border-slate-200/80 bg-white px-4 py-5 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row">
+      <footer
+        className={`mt-auto border-t border-slate-200/80 bg-white px-4 py-5 text-xs text-slate-500 sm:px-6 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 ${
+          cartCount > 0 ? 'pb-24' : ''
+        }`}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 sm:flex-row">
           <span>
             &copy; {new Date().getFullYear()} {businessName}
           </span>
